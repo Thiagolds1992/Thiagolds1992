@@ -1,8 +1,15 @@
+import { useState } from 'react';
 import { RotateCcw, Trash2, X } from 'lucide-react';
 import { normalizePhone } from '../parser.js';
 
 export default function SuppliersModal({ suppliers, offers, onChange, onDelete, onClearOffers, onRestoreDemo, onClose }) {
   const count = (id) => offers.filter((o) => o.supplierId === id).length;
+  // Confirmação em dois toques (sem pop-ups do navegador).
+  const [armed, setArmed] = useState(null);
+  const ask = (key, action) => {
+    if (armed === key) { setArmed(null); action(); }
+    else { setArmed(key); setTimeout(() => setArmed((a) => (a === key ? null : a)), 3000); }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-navy-950/60 sm:items-center sm:p-4" onClick={onClose}>
@@ -28,11 +35,11 @@ export default function SuppliersModal({ suppliers, offers, onChange, onDelete, 
                 />
                 <span className="text-xs text-slate-400">{count(s.id)} ofertas</span>
                 <button
-                  onClick={() => confirm(`Remover ${s.name} e todas as ofertas dele?`) && onDelete(s.id)}
-                  className="rounded-md p-1 text-slate-300 hover:text-rose-600"
-                  aria-label="Remover fornecedor"
+                  onClick={() => ask(s.id, () => onDelete(s.id))}
+                  className={`rounded-md p-1 text-xs font-semibold ${armed === s.id ? 'bg-rose-600 px-2 text-white' : 'text-slate-300 hover:text-rose-600'}`}
+                  aria-label="Remover fornecedor e suas ofertas"
                 >
-                  <Trash2 size={15} />
+                  {armed === s.id ? 'Remover?' : <Trash2 size={15} />}
                 </button>
               </div>
               <input
@@ -50,16 +57,16 @@ export default function SuppliersModal({ suppliers, offers, onChange, onDelete, 
         </div>
         <footer className="flex gap-2 border-t border-slate-100 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <button
-            onClick={() => confirm('Apagar todas as ofertas? (os fornecedores ficam)') && onClearOffers()}
-            className="flex-1 rounded-xl border border-rose-200 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-50"
+            onClick={() => ask('clear', onClearOffers)}
+            className={`flex-1 rounded-xl border py-2.5 text-sm font-semibold ${armed === 'clear' ? 'border-rose-600 bg-rose-600 text-white' : 'border-rose-200 text-rose-700 hover:bg-rose-50'}`}
           >
-            Apagar ofertas
+            {armed === 'clear' ? 'Toque de novo p/ apagar' : 'Apagar ofertas'}
           </button>
           <button
-            onClick={() => confirm('Substituir tudo pelos dados de exemplo?') && onRestoreDemo()}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+            onClick={() => ask('demo', onRestoreDemo)}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border py-2.5 text-sm font-semibold ${armed === 'demo' ? 'border-navy-800 bg-navy-800 text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
           >
-            <RotateCcw size={14} /> Dados de exemplo
+            <RotateCcw size={14} /> {armed === 'demo' ? 'Toque de novo' : 'Dados de exemplo'}
           </button>
         </footer>
       </div>
