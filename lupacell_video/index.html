@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lupa Cell — vídeo de divulgação</title>
+<style>
+@font-face{font-family:Inter;src:local("Inter")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f2f3f5}
+body{font-family:Inter,system-ui,sans-serif;color:#0b0c0e;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 900px at 50% 38%,#ffffff 0%,#f4f5f7 45%,#e7e9ed 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.layer{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+/* headline */
+.hl{position:absolute;left:60px;right:60px;text-align:center;font-weight:700;letter-spacing:-0.025em;line-height:1.08}
+.hl .ln{display:block}
+.hl .g{color:#8b9099}
+.w{display:inline-block;will-change:transform,opacity,filter}
+/* brand */
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:-0.02em}
+.logo{border-radius:22%;background:linear-gradient(160deg,#3d74ff,#1747d6);position:relative;box-shadow:0 10px 30px rgba(23,71,214,.28)}
+/* floating cards */
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(20,24,35,.10),0 4px 14px rgba(20,24,35,.06);padding:26px 30px;font-size:30px}
+#s1 .card{font-size:36px;padding:32px 38px}
+#s1 .card small{font-size:25px}
+.card small{display:block;color:#8b9099;font-size:22px;margin-top:6px}
+.tagred{display:inline-block;font-size:19px;font-weight:600;color:#c2410c;background:#fff1e6;border-radius:8px;padding:3px 10px;margin-left:10px;vertical-align:middle}
+.line{height:12px;border-radius:6px;background:#e9ebef;margin-top:12px}
+/* phone */
+#phone{position:absolute;left:50%;top:470px;width:574px;height:1211px;margin-left:-287px;border-radius:84px;background:#0d0f14;
+  box-shadow:0 60px 120px rgba(16,20,30,.25),0 20px 40px rgba(16,20,30,.15),inset 0 0 0 3px #2b2f38;transform-origin:50% 20%}
+#screen{position:absolute;left:14px;top:14px;width:390px;height:845px;border-radius:50px;overflow:hidden;transform:scale(1.4);transform-origin:0 0;background:#eef1f6}
+#island{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:50}
+#sbar{position:absolute;left:0;right:0;top:0;height:50px;z-index:40;background:#0b1b3f;color:#fff;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px}
+.sig{display:flex;gap:6px;align-items:center}
+#app{position:absolute;left:0;right:0;top:50px;bottom:0;overflow:hidden}
+#scroll{position:absolute;left:0;right:0;top:0}
+.navy{background:#0b1b3f;color:#fff;padding:6px 16px 18px}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:50px}
+.pill{font-size:11.5px;font-weight:600;background:#22335a;border-radius:20px;padding:5px 10px;color:#e7ecf7}
+.btn-o{font-size:13px;border:1px solid #33456e;border-radius:10px;padding:7px 11px}
+.tabs{display:flex;gap:6px;font-size:14px;margin:6px 0 14px;padding-bottom:10px;border-bottom:1px solid #1d2d52}
+.tabs span{padding:8px 11px;border-radius:9px;color:#cdd6ea}
+.tabs .on{background:#1d2d52;color:#fff}
+.lbl{font-size:13.5px;font-weight:600;margin:6px 0 9px}
+.hoje{background:#fff;color:#0b0c0e;text-align:center;font-weight:600;font-size:15px;border-radius:9px;padding:11px}
+.outras{font-size:14px;margin:14px 8px 14px}
+.search{background:#fff;color:#0b0c0e;border-radius:13px;height:50px;display:flex;align-items:center;padding:0 14px;gap:10px;font-size:15px}
+.search .ph{color:#8b9099}
+.caret{display:inline-block;width:1.5px;height:18px;background:#1747d6;vertical-align:-3px;margin-left:1px}
+.fcard{background:#fff;color:#0b0c0e;border-radius:14px;margin-top:14px;padding:12px 14px 14px}
+.fl{font-size:12px;color:#5d6470;font-weight:500;margin:6px 0 7px}
+.chips{display:flex;gap:7px;white-space:nowrap;overflow:hidden}
+.chip{flex:none;font-size:13px;border:1px solid #dfe3ea;border-radius:20px;padding:7px 12px;display:flex;align-items:center;gap:6px;background:#fff}
+.chip.on{background:#1f4fe0;border-color:#1f4fe0;color:#fff}
+.chip .n{font-size:11px;color:#8b9099;background:#f1f3f6;border-radius:8px;padding:1px 6px}
+.chip.on .n{background:#3b67ea;color:#fff}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.frow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px}
+.frow .a{color:#1f4fe0;font-weight:500}
+.frow .b{border:1px solid #dfe3ea;border-radius:8px;padding:6px 9px}
+.list{padding:12px 12px 60px;background:#eef1f6}
+.rhead{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.rhead .t{font-size:12px;color:#5d6470;display:flex;gap:8px;align-items:center}
+.demo{font-size:9.5px;font-weight:700;letter-spacing:.04em;background:#fde68a;color:#6b4e00;border-radius:5px;padding:2px 6px}
+.rhead .c{font-size:20px;font-weight:700;margin-top:4px}
+.pc{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid #e3e7ee}
+.pt{display:flex;gap:11px}
+.thumb{flex:none;width:22px;height:38px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+.pname{font-size:15.5px;font-weight:600;line-height:1.25}
+.pname .gb{color:#1f4fe0}.pname .cr{color:#5d6470;font-weight:500}
+.meta{font-size:12px;color:#6b7280;margin-top:4px;display:flex;gap:7px;align-items:center}
+.ctag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}
+.c-new{background:#e8ecf3;color:#1e293b}.c-cpo{background:#e0e8ff;color:#1f4fe0}.c-semi{background:#fff3d6;color:#8a5a00}
+.best{background:#f4f6fa;border-radius:12px;padding:11px 12px 12px;margin-top:11px;position:relative}
+.mp{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#0f8a43}
+.mpbadge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:#16a34a;border-radius:6px;padding:3px 7px}
+.price{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.sup{font-size:12.5px;margin-top:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sup b{font-weight:600}
+.today{font-size:10.5px;background:#eceff4;color:#3b4250;border-radius:5px;padding:1px 6px}
+.addr{font-size:11.5px;color:#7a8190;margin-top:3px;line-height:1.35}
+.extra{font-size:12px;margin-top:4px;color:#3b4250}
+.wa{margin-top:10px;background:#dcf5e5;border:1px solid #b6e8c8;color:#0f7a3b;border-radius:10px;font-size:14px;font-weight:600;text-align:center;padding:10px;display:flex;justify-content:center;gap:7px;align-items:center}
+.cmp{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#5d6470;margin:12px 2px 6px;padding-bottom:6px;border-bottom:1px solid #e6e9ef}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:7px 2px;border-bottom:1px solid #f0f2f5;font-size:12.5px}
+.crow .p{font-weight:700;font-size:13.5px}
+.wasm{font-size:11.5px;font-weight:600;color:#0f7a3b;background:#dcf5e5;border:1px solid #b6e8c8;border-radius:8px;padding:4px 8px;margin-left:8px}
+/* chat */
+#chat{position:absolute;left:0;right:0;top:50px;bottom:0;background:#efe7dc;transform:translateX(100%);z-index:30}
+.chdr{background:#f6f6f6;height:58px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e1e1e1;color:#0b0c0e}
+.av{width:36px;height:36px;border-radius:50%;background:#d7dbe2;display:flex;align-items:center;justify-content:center;font-weight:600;color:#4b5563}
+.cin{position:absolute;left:8px;right:8px;bottom:22px;display:flex;gap:8px;align-items:flex-end}
+.cbox{flex:1;background:#fff;border-radius:22px;padding:10px 14px;font-size:14px;line-height:1.35;color:#0b0c0e;min-height:42px}
+.send{flex:none;width:42px;height:42px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center}
+.bub{position:absolute;right:10px;max-width:290px;background:#d9fdd3;border-radius:12px 12px 4px 12px;padding:9px 12px 18px;font-size:14px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub .tm{position:absolute;right:9px;bottom:4px;font-size:10px;color:#6b7280}
+/* touch */
+#touch{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(60,64,72,.35);border:2px solid rgba(255,255,255,.8);opacity:0;z-index:60;pointer-events:none}
+/* captions */
+.cap{position:absolute;left:0;right:0;top:1740px;text-align:center;font-size:22px;color:#8b9099}
+.cap span{background:rgba(255,255,255,.75);border-radius:20px;padding:8px 18px}
+.callout{position:absolute;background:#fff;border-radius:20px;padding:16px 22px;font-size:26px;font-weight:600;box-shadow:0 24px 50px rgba(20,24,35,.13);display:flex;gap:12px;align-items:center;white-space:nowrap}
+.callout .sub{font-weight:500;color:#8b9099;font-size:20px}
+.feat{position:absolute;left:150px;right:150px;background:#fff;border-radius:28px;padding:30px 34px;display:flex;gap:26px;align-items:center;box-shadow:0 26px 54px rgba(20,24,35,.10)}
+.feat .ic{flex:none;width:76px;height:76px;border-radius:20px;background:#f2f3f6;display:flex;align-items:center;justify-content:center}
+.feat .t{font-size:36px;font-weight:700;letter-spacing:-.02em}
+.feat .s{font-size:24px;color:#8b9099;margin-top:4px}
+.cta{display:inline-flex;align-items:center;gap:18px;background:#0b0c0e;color:#fff;border-radius:60px;padding:30px 46px;font-size:44px;font-weight:700;letter-spacing:-.02em;box-shadow:0 26px 50px rgba(11,12,14,.25)}
+.cta .ar{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:700px;height:700px;left:-250px;top:200px;background:#dde5ff"></div>
+  <div class="blob" id="b2" style="width:640px;height:640px;right:-260px;top:1150px;background:#e6e9f0"></div>
+
+  <!-- top brand (scenes 3-7) -->
+  <div class="layer" id="topbrand"><div class="brand abs" style="left:0;right:0;top:96px;justify-content:center;font-size:34px">
+    <div class="logo" data-logo="46" style="width:46px;height:46px"></div><span>Lupa Cell</span></div></div>
+
+  <!-- SCENE 1 -->
+  <div class="layer" id="s1">
+    <div class="hl" id="h1a" style="top:250px;font-size:82px"></div><div class="hl" id="h1b" style="top:250px;font-size:82px"></div><div class="hl" id="h1c" style="top:250px;font-size:82px"></div><div class="hl" id="h1d" style="top:250px;font-size:82px"></div>
+    <div class="card" id="c1a" style="left:70px;top:720px;width:600px">
+      <b>Lista de ontem</b><span class="tagred">desatualizada</span>
+      <div class="line" style="width:90%"></div><div class="line" style="width:70%"></div><div class="line" style="width:80%"></div>
+    </div>
+    <div class="card" id="c1b" style="left:440px;top:990px;width:580px">
+      <div style="display:flex;gap:16px;align-items:center"><div style="width:54px;height:54px;border-radius:50%;background:#f1f2f4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8b9099;font-size:30px">?</div>
+      <div><b>Fornecedor: ???</b><small>De onde veio esse preço?</small></div></div>
+    </div>
+    <div class="card" id="c1c" style="left:80px;top:1220px;width:640px">
+      <b>iPhone 17 Pro Max 256GB</b>
+      <div style="margin-top:10px;font-size:28px"><span id="px1" style="font-weight:700">R$ 8.199</span> <b style="color:#c2410c;font-size:24px;margin-left:8px">mudou</b></div>
+      <div style="margin-top:8px;font-weight:600">Preço mudou e você nem viu</div>
+      <small>valor ilustrativo</small>
+    </div>
+    <div id="c1d" class="abs" style="left:440px;top:1500px;width:570px">
+      <div style="font-size:21px;color:#8b9099;margin:0 0 10px 6px">Cliente · agora</div>
+      <div style="background:#fff;border-radius:28px 28px 28px 8px;padding:28px 34px;font-size:37px;line-height:1.3;box-shadow:0 24px 50px rgba(20,24,35,.12)">Oi, tem o 17 Pro Max? Quanto tá?</div>
+      <div id="dots" style="margin:14px 0 0 12px;font-size:34px;color:#b5bac2;letter-spacing:4px">•••</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="layer" id="s2">
+    <div class="hl" id="h2" style="top:820px;font-size:76px"></div><div class="hl" id="h2b" style="top:760px;font-size:46px;font-weight:600"></div>
+    <div class="brand abs" id="bigbrand" style="left:0;right:0;top:860px;justify-content:center;font-size:110px;gap:34px">
+      <div class="logo" data-logo="150" style="width:150px;height:150px"></div><span>Lupa Cell</span></div>
+    <div class="abs" id="tag2" style="left:0;right:0;top:1050px;text-align:center;font-size:28px;letter-spacing:.28em;color:#8b9099;font-weight:600">PREÇOS DE FORNECEDORES</div>
+  </div>
+
+  <!-- PHONE SCENES 3-6 -->
+  <div class="layer" id="sph">
+    <div class="hl" id="h3" style="top:190px;font-size:64px"></div>
+    <div class="hl" id="h4" style="top:190px;font-size:64px"></div>
+    <div class="hl" id="h5" style="top:190px;font-size:64px"></div>
+    <div class="hl" id="h6" style="top:190px;font-size:64px"></div>
+    <div id="phone">
+      <div id="screen">
+        <div id="sbar"><span>9:41</span><span class="sig">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+          <svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="#fff" fill="none" opacity=".6"/><rect x="2.5" y="2.5" width="17" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="1.6" height="5" rx=".8" fill="#fff" opacity=".6"/></svg></span></div>
+        <div id="island"></div>
+        <div id="app"><div id="scroll">
+          <div class="navy">
+            <div class="hdr"><div class="brand" style="font-size:19px;gap:9px"><div class="logo" data-logo="30" style="width:30px;height:30px;box-shadow:none"></div>Lupa Cell</div>
+              <div style="display:flex;gap:8px;align-items:center"><span class="pill">Assinante</span><span class="btn-o">Sair</span></div></div>
+            <div class="tabs"><span class="on">Preços</span><span>Minha assinatura</span><span>Suporte</span></div>
+            <div class="lbl">Data dos preços</div>
+            <div class="hoje">Hoje</div>
+            <div class="outras">Ver outras datas ▾</div>
+            <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5d6470" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="q"></span></div>
+            <div class="fcard">
+              <div class="fl">Categoria</div><div class="chips" id="fcat"></div>
+              <div class="fl">Condição</div><div class="chips" id="fcond"></div>
+              <div class="fl">GB</div><div class="chips" id="fgb"></div>
+              <div class="fl">Cor</div><div class="chips" id="fcor"></div>
+              <div class="frow"><span class="a">Mais filtros ▾</span><span class="b" id="limpar">Limpar filtros</span></div>
+            </div>
+          </div>
+          <div class="list">
+            <div class="rhead"><div class="t">Preços de hoje <span class="demo">DADOS DEMONSTRATIVOS</span></div><div class="c" id="count">46 produtos</div></div>
+            <div id="items"></div>
+          </div>
+        </div></div>
+        <div id="chat">
+          <div class="chdr"><span style="color:#16a34a;font-size:22px">‹</span><div class="av">A</div><div><div style="font-weight:600;font-size:15px">Fornecedor A</div><div style="font-size:11.5px;color:#6b7280">online</div></div></div>
+          <div class="bub" id="bub" style="opacity:0;bottom:84px"><span id="bubtxt"></span><span class="tm">9:41 ✓✓</span></div>
+          <div class="cin"><div class="cbox" id="cbox"></div><div class="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></div></div>
+        </div>
+        <div id="touch"></div>
+      </div>
+    </div>
+    <div class="callout" id="co1" style="left:40px;top:1000px"><span class="ctag c-new" style="font-size:22px;padding:6px 12px">Novo/lacrado</span></div>
+    <div class="callout" id="co2" style="left:800px;top:1000px"><span class="ctag c-cpo" style="font-size:22px;padding:6px 12px">CPO</span></div>
+    <div class="callout" id="co3" style="left:40px;top:1000px"><span class="ctag c-semi" style="font-size:22px;padding:6px 12px">Seminovo</span></div>
+    <div class="callout" id="co4" style="left:650px;top:700px"><span class="mpbadge" style="font-size:20px;padding:6px 12px">MENOR PREÇO</span><span class="sub">na frente</span></div>
+    <div class="callout" id="co5" style="left:620px;top:1330px">Mensagem pronta<span class="sub">é só enviar</span></div>
+    <div class="cap" id="cap"><span>Tela do Lupa Cell · preços e fornecedores fictícios (exemplo)</span></div>
+  </div>
+
+  <!-- SCENE 7 -->
+  <div class="layer" id="s7">
+    <div class="hl" id="h7" style="top:330px;font-size:70px"></div>
+    <div class="abs" id="verif" style="left:0;right:0;top:250px;text-align:center"><span style="display:inline-flex;gap:12px;align-items:center;background:#0b0c0e;color:#fff;border-radius:40px;padding:12px 26px;font-size:26px;font-weight:600">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Lojista verificado</span></div>
+    <div class="feat" id="f1" style="top:900px"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b0c0e" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><div class="t">Listas do dia</div><div class="s">Cada preço com a data da lista</div></div></div>
+    <div class="feat" id="f2" style="top:1110px"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b0c0e" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><div class="t">Fornecedor e local</div><div class="s">Nome, endereço e WhatsApp</div></div></div>
+    <div class="feat" id="f3" style="top:1320px"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b0c0e" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></div><div><div class="t">Lacrado, CPO e seminovo</div><div class="s">Separados, nunca misturados</div></div></div>
+  </div>
+
+  <!-- SCENE 8 -->
+  <div class="layer" id="s8">
+    <div class="hl" id="h8" style="top:560px;font-size:80px"></div>
+    <div class="abs" id="ctaw" style="left:0;right:0;top:1130px;text-align:center"><span class="cta">Primeiro dia grátis<span class="ar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
+    <div class="abs" id="url" style="left:0;right:0;top:1330px;text-align:center;font-size:42px;font-weight:600;letter-spacing:-.01em">lupacell.com.br</div>
+    <div class="abs" id="endlogo" style="left:0;right:0;top:700px;text-align:center">
+      <div class="logo" data-logo="200" style="width:200px;height:200px;margin:0 auto"></div>
+      <div style="font-size:120px;font-weight:700;letter-spacing:-.03em;margin-top:40px">Lupa Cell</div>
+      <div style="font-size:28px;letter-spacing:.28em;color:#8b9099;font-weight:600;margin-top:10px">PREÇOS DE FORNECEDORES</div>
+      <div style="font-size:42px;font-weight:600;margin-top:70px">lupacell.com.br</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- logo ----------
+document.querySelectorAll('[data-logo]').forEach(el=>{
+  el.innerHTML=`<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%">
+   <rect x="30" y="18" width="34" height="60" rx="8" fill="none" stroke="#fff" stroke-width="6"/>
+   <line x1="42" y1="27" x2="52" y2="27" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="66" cy="68" r="15" fill="#ffc93c"/><circle cx="66" cy="68" r="6.5" fill="none" stroke="#1747d6" stroke-width="3.5"/>
+   <line x1="70.5" y1="72.5" x2="75.5" y2="77.5" stroke="#1747d6" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+});
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eout=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const eback=x=>{x=cl(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+function fade(t,a,dur,b,dur2){ // in at a over dur, out at b over dur2
+  let o=eout(prog(t,a,a+dur)); if(b!==undefined) o*=1-ease(prog(t,b,b+dur2)); return o;}
+function setT(el,o,tx=0,ty=0,s=1,r=0,blur=0){
+  el.style.opacity=o; el.style.transform=`translate(${tx}px,${ty}px) scale(${s}) rotate(${r}deg)`;
+  el.style.filter=blur>0.05?`blur(${blur}px)`:'none';}
+
+// headline builder: lines = [[text, gray?],...]
+function buildHL(id,lines){
+  const el=$(id); el.innerHTML=''; const words=[];
+  lines.forEach(([txt,g])=>{const ln=document.createElement('span');ln.className='ln'+(g?' g':'');
+    txt.split(' ').forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;
+      ln.appendChild(s); ln.appendChild(document.createTextNode(' ')); words.push(s);});
+    el.appendChild(ln);});
+  el._w=words; return el;}
+function animHL(el,t,tin,stag,tout){
+  el._w.forEach((w,i)=>{const p=eout(prog(t,tin+i*stag,tin+i*stag+.55));
+    let o=p, y=(1-p)*34, b=(1-p)*14;
+    if(tout!==undefined){const q=ease(prog(t,tout,tout+.45)); o*=1-q; y-=q*20; b+=q*12;}
+    setT(w,o,0,y,1,0,b);});}
+
+buildHL('h1a',[['Ainda caçando preço'],['em lista de WhatsApp?',1]]);
+buildHL('h1b',[['Lista velha,'],['preço que já mudou.',1]]);
+buildHL('h1c',[['E esse preço'],['é de quem?',1]]);
+buildHL('h1d',[['E o cliente'],['esperando resposta.',1]]);
+buildHL('h2',[['Se você é lojista,']]);buildHL('h2b',[['conheça o',1]]);
+buildHL('h3',[['Preços dos fornecedores'],['do dia, num lugar só',1]]);
+buildHL('h4',[['Busque o modelo.'],['Filtre por GB e cor.',1]]);
+buildHL('h5',[['Menor preço de cada cor,'],['na frente',1]]);
+buildHL('h6',[['Achou? Um toque e chama'],['o fornecedor no WhatsApp',1]]);
+buildHL('h7',[['Só lojista verificado entra.'],['Preço de hoje, com fornecedor e local.',1]]);
+buildHL('h8',[['Responda o cliente'],['em segundos,',1],['com o menor preço'],['do dia.']]);
+
+// ---------- app content ----------
+const COL={Laranja:'#e8732c',Prata:'#dfe1e5','Azul-intenso':'#2b3a5c',Branco:'#f6f6f4',Preto:'#1c1c1e',Ultramarino:'#5b6cf0',Rosa:'#f3c6d0','Verde-acinzentado':'#a9b9a6'};
+function chips(arr){return arr.map(([l,n,on,dot])=>`<span class="chip${on?' on':''}">${dot?`<span class="dot" style="background:${COL[dot]}"></span>`:''}${l}${n!=null?` <span class="n">${n}</span>`:''}</span>`).join('')}
+const COND={n:['Novo/lacrado','c-new'],c:['CPO','c-cpo'],s:['Seminovo','c-semi']};
+function card(p){
+  const [cn,cc]=COND[p.cond];
+  let h=`<div class="pc" ${p.id?`id="${p.id}"`:''}><div class="pt"><div class="thumb" style="background:${COL[p.cor]}"></div><div>
+   <div class="pname">${p.model} <span class="gb">${p.gb}</span> <span class="cr">${p.cor}</span></div>
+   <div class="meta"><span class="ctag ${cc}">${cn}</span>${p.np} ${p.np>1?'preços':'preço'} · ${p.np} ${p.np>1?'fornecedores':'fornecedor'}</div></div></div>
+   <div class="best"><span class="mpbadge mpb">MENOR PREÇO</span><div class="price">${p.price}</div>
+   <div class="sup"><b>${p.sup}</b> · <span class="dot" style="background:${COL[p.cor]}"></span> ${p.cor} · <span class="today">Hoje</span></div>
+   <div class="addr">${p.addr}</div>${p.extra?`<div class="extra">${p.extra}</div>`:''}
+   <div class="wa" ${p.waid?`id="${p.waid}"`:''}>${WAI} Chamar no WhatsApp</div></div>`;
+  if(p.cmp){h+=`<div class="cmp">COMPARAR COM OUTROS FORNECEDORES</div>`+p.cmp.map(([s,a,pr])=>`<div class="crow"><div><b style="font-weight:600">${s}</b><div class="addr" style="margin:0">${a}</div></div><div style="display:flex;align-items:center"><span class="p">${pr}</span><span class="wasm">WhatsApp</span></div></div>`).join('')}
+  return h+'</div>';}
+const WAI=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f7a3b" stroke-width="2"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1.2-.5-2.2-1.5-2.7-2.7l.8-1-1-2z" fill="#0f7a3b" stroke="none"/></svg>`;
+const A1='Galeria Centro · Box 12 — São Paulo/SP', A2='Shopping Centro · Loja 229 — São Paulo/SP', A3='Centro Comercial · Loja 50 — São Paulo/SP', A4='Galeria Norte · Box 7 — São Paulo/SP';
+const BROWSE=[
+ {model:'iPhone 16',gb:'128 GB',cor:'Ultramarino',cond:'n',np:1,price:'R$ 4.349,00',sup:'Fornecedor A',addr:A1},
+ {model:'iPhone 15',gb:'128 GB',cor:'Rosa',cond:'n',np:1,price:'R$ 3.799,00',sup:'Fornecedor B',addr:A3},
+ {model:'iPhone 16',gb:'256 GB',cor:'Branco',cond:'s',np:1,price:'R$ 4.299,00',sup:'Fornecedor B',addr:A3,extra:'Bateria 90% · garantia 30 dias'},
+ {model:'iPhone 16',gb:'128 GB',cor:'Verde-acinzentado',cond:'s',np:1,price:'R$ 3.799,00',sup:'Fornecedor F',addr:A4},
+ {model:'iPhone 16',gb:'128 GB',cor:'Preto',cond:'n',np:2,price:'R$ 4.399,00',sup:'Fornecedor C',addr:A2},
+];
+const RESULTS=[
+ {id:'rlac',waid:'walac',model:'iPhone 17 Pro Max',gb:'256 GB',cor:'Laranja',cond:'n',np:3,price:'R$ 8.450,00',sup:'Fornecedor A',addr:A1,
+  cmp:[['Fornecedor B',A3,'R$ 8.520,00'],['Fornecedor D',A4,'R$ 8.590,00']]},
+ {id:'rcpo',model:'iPhone 17 Pro Max',gb:'256 GB',cor:'Laranja',cond:'c',np:1,price:'R$ 7.890,00',sup:'Fornecedor C',addr:A2,extra:'Garantia Apple'},
+ {id:'rsemi',model:'iPhone 17 Pro Max',gb:'256 GB',cor:'Laranja',cond:'s',np:2,price:'R$ 7.290,00',sup:'Fornecedor E',addr:A4,extra:'Bateria 96% · garantia 90 dias',
+  cmp:[['Fornecedor B',A3,'R$ 7.380,00']]},
+];
+let curList=null;
+function setList(which){ if(curList===which) return; curList=which;
+  $('items').innerHTML=(which==='browse'?BROWSE:RESULTS).map(card).join('');}
+let filt={};
+function setFilters(f){const k=JSON.stringify(f); if(filt._k===k) return; filt={...f,_k:k};
+  $('fcat').innerHTML=chips([['Tudo',null,f.cat==='Tudo'],['iPhone',null,f.cat==='iPhone'],['MacBook'],['Xiaomi'],['PS5']]);
+  $('fcond').innerHTML=chips([['Todas',null,true],['Novo/lacrado'],['CPO'],['Seminovo']]);
+  $('fgb').innerHTML=f.search?(f.gb?chips([['256 GB',4,true]]):chips([['256 GB',9],['512 GB',1],['1 TB',1]])):chips([['128 GB',11],['256 GB',46],['512 GB',15]]);
+  $('fcor').innerHTML=f.search?chips([['Laranja',f.gb?3:4,f.cor,'Laranja'],['Prata',f.gb?1:4,false,'Prata'],['Azul-intenso',f.gb?0:3,false,'Azul-intenso']]):chips([['Branco',10,0,'Branco'],['Preto',8,0,'Preto'],['Rosa',6,0,'Rosa']]);
+  $('limpar').textContent=f.nf?`Limpar filtros (${f.nf})`:'Limpar filtros';
+  $('count').textContent=f.count;}
+function setQuery(s,caret){$('q').innerHTML=s?`${s}${caret?'<span class="caret"></span>':''}`:`<span class="ph">Buscar modelo: 17 pro max, ps5, ...</span>${caret?'<span class="caret"></span>':''}`;}
+// element position in screen coords (390 space), relative to #screen
+function posIn(el){const s=$('screen').getBoundingClientRect(),r=el.getBoundingClientRect();const k=s.width/390;
+  return {x:(r.left-s.left)/k+r.width/k/2,y:(r.top-s.top)/k+r.height/k/2,top:(r.top-s.top)/k};}
+function touch(t,at,el,dx=0,dy=0){const T=$('touch');const p=prog(t,at-.25,at+.45);
+  if(p<=0||p>=1) return false; const pos=posIn(el);
+  T.style.left=(pos.x+dx)+'px';T.style.top=(pos.y+dy)+'px';
+  const down=t<at; const o=down?prog(t,at-.25,at):1-prog(t,at,at+.45);
+  T.style.opacity=o; T.style.transform=`scale(${down?1:1+prog(t,at,at+.45)*.6})`; return true;}
+function chipEl(id,label){return [...$(id).children].find(c=>c.textContent.trim().startsWith(label));}
+function scrollTo(y){$('scroll').style.transform=`translateY(${-y}px)`}
+function topOf(el){return el.offsetTop+el.offsetParent.offsetTop}
+
+// ---------- timeline (tempo absoluto, 120 BPM: 1 batida = 0,5 s) ----------
+window.TOTAL=46;
+const WIN=(t,a,b,fi=.35,fo=.35)=>eout(prog(t,a,a+fi))*(1-ease(prog(t,b-fo,b)));
+function pop(el,t,a,b,dx=0,dy=40,s0=.88,extra){ // entrada com mola, saída com blur
+  const p=eback(prog(t,a,a+.55)), o=eout(prog(t,a,a+.3));
+  const q=b===undefined?0:ease(prog(t,b,b+.4));
+  setT(el,o*(1-q),dx*(1-p),dy*(1-p)-q*30,lerp(s0,1,p)*(extra||1),0,(1-o)*10+q*14);}
+
+function render(t){
+  ['s1','s2','sph','s7','s8','topbrand'].forEach(id=>$(id).style.opacity=0);
+  $('b1').style.transform=`translate(${Math.sin(t*.35)*70}px,${Math.cos(t*.3)*60}px)`;
+  $('b2').style.transform=`translate(${Math.cos(t*.32)*70}px,${Math.sin(t*.37)*60}px)`;
+  if(t<7.4) S1(t);
+  if(t>=6.8&&t<10.6) S2(t);
+  if(t>=9.6&&t<32.2) SPH(t);
+  if(t>=31.4&&t<37.4) S7(t);
+  if(t>=36.9) S8(t);
+  // marca no topo: aparece quando o logo grande "encaixa" e some antes do CTA
+  if(t>=10.15&&t<37.2) $('topbrand').style.opacity=1-ease(prog(t,36.6,37.1));
+}
+
+// CENA 1 — problema, 4 batidas de texto com cards acumulando
+function S1(t){
+  $('s1').style.opacity=1;
+  const out=ease(prog(t,6.6,7.3));
+  animHL($('h1a'),t,.05,.08,2.3); animHL($('h1b'),t,2.5,.08,3.9);
+  animHL($('h1c'),t,4.1,.08,5.3); animHL($('h1d'),t,5.5,.08,6.6);
+  const cards=[['c1a',.5,-4,-1],['c1c',2.6,-2,1],['c1b',4.2,3,1],['c1d',5.6,0,-1]];
+  cards.forEach(([id,at,rot,dir],i)=>{const p=eback(prog(t,at,at+.6)); const o=eout(prog(t,at,at+.3));
+    const bob=Math.sin(t*1.8+i*1.7)*9;
+    // card antigo perde foco quando o próximo entra
+    const nxt=cards[i+1]?cards[i+1][1]:99; const dim=ease(prog(t,nxt,nxt+.5));
+    setT($(id),o*(1-out)*(1-.35*dim),dir*(1-p)*140+dir*out*90,(1-p)*90+bob-out*50,lerp(.88,1,p)*(1-.04*dim),rot+Math.sin(t*1.1+i)*1.3,(1-o)*8+dim*3.5+out*18);});
+  // preço "pulando" no card de preço mudou
+  const vals=['8.199','8.249','8.149','8.299','8.179','8.229','8.099'];
+  $('px1').textContent='R$ '+vals[Math.floor(Math.max(0,t-2.6)*5)%vals.length];
+  $('dots').style.opacity=t>5.9?(.35+.65*Math.abs(Math.sin(t*5))):0;
+}
+// CENA 2 — virada + logo vira cabeçalho
+function S2(t){
+  $('s2').style.opacity=1;
+  animHL($('h2'),t,6.9,.12,8.0);
+  animHL($('h2b'),t,8.2,.1,9.4);
+  const b=$('bigbrand');
+  const o=eout(prog(t,8.35,8.8));
+  const p=eback(prog(t,8.35,9.0));
+  const m=ease(prog(t,9.5,10.2)); // morph para o topo
+  const s=lerp(lerp(.8,1,p),34/110,m);
+  setT(b,o*(1-ease(prog(t,10.1,10.2))),0,lerp((1-p)*30,-816,m),s,0,(1-o)*16);
+  setT($('tag2'),WIN(t,8.9,9.55,.3,.25),0,(1-eout(prog(t,8.9,9.3)))*16);
+}
+// CENAS 3-6 — celular contínuo
+function SPH(t){
+  $('sph').style.opacity=1;
+  const H=[['h3',10.2,14.75],['h4',15.0,20.25],['h5',20.5,25.75],['h6',26.0,31.1]];
+  H.forEach(([id,a,b])=>{const el=$(id); el.style.opacity=(t>=a-.05&&t<b+.6)?1:0; if(id==='h4'){
+      // "Busque o modelo." entra, "Filtre por GB e cor." entra junto com o toque no filtro
+      el._w.forEach((w,i)=>{const st=i<3?a+i*.09:16.9+(i-3)*.09;const pp=eout(prog(t,st,st+.5));const q=ease(prog(t,b,b+.45));
+        setT(w,pp*(1-q),0,(1-pp)*34-q*20,1,0,(1-pp)*14+q*12);});}
+    else animHL(el,t,a,.08,b);});
+  const ph=$('phone'); let py=0,ps=1,rx=0,po=1;
+  { const p=eout(prog(t,9.7,10.7)); py=(1-p)*1000; rx=(1-p)*20; po=eout(prog(t,9.7,10.1)); }
+  { const q=ease(prog(t,31.0,31.7)); py+=q*420; po*=1-q; }
+  ['co1','co2','co3','co4','co5'].forEach(id=>$(id).style.opacity=0);
+  $('touch').style.opacity=0; $('chat').style.transform='translateX(100%)'; $('bub').style.opacity=0;
+  document.querySelectorAll('.mpb').forEach(b=>b.style.boxShadow='none');
+  if(t<15.0){ // lista rolando
+    setList('browse'); setFilters({cat:'iPhone',count:'46 produtos',nf:1}); setQuery('',false);
+    scrollTo(lerp(0,1700,ease(prog(t,10.6,15.2))*.97));
+  } else if(t<20.5){ // busca + filtros
+    const z=ease(prog(t,15.0,15.6))*(1-ease(prog(t,19.4,20.2))); ps=1+.2*z; py+=z*30;
+    const Q='17 pro max 256'; const k=Math.floor(cl((t-15.7)/1.1)*Q.length);
+    const searching=k>=10, gbOn=t>=17.5, corOn=t>=18.5;
+    setList(searching?'results':'browse');
+    setFilters({cat:searching?'Tudo':'iPhone',search:searching,gb:gbOn,cor:corOn,nf:(gbOn?1:0)+(corOn?1:0),
+      count:!searching?'46 produtos':corOn?'3 produtos':gbOn?'4 produtos':'11 produtos'});
+    setQuery(Q.slice(0,k), t>15.4&&t<17.2&&(t<16.9||Math.floor(t*4)%2===0));
+    const y0=lerp(1700*.97,0,ease(prog(t,15.0,15.6)));
+    scrollTo(t<19.2||!$('rlac')?y0:lerp(0,topOf($('rlac'))-12-260,ease(prog(t,19.2,20.5))));
+    touch(t,15.45,$('q').parentElement);
+    if(t>17&&t<18.1) touch(t,17.5,chipEl('fgb','256'));
+    if(t>18&&t<19.1) touch(t,18.5,chipEl('fcor','Laranja'));
+  } else if(t<26.0){ // menor preço
+    setList('results'); setQuery('17 pro max 256',false);
+    setFilters({cat:'Tudo',search:true,gb:true,cor:true,nf:2,count:'3 produtos'});
+    const yL=topOf($('rlac'))-12, yC=topOf($('rcpo'))-40, yS=topOf($('rsemi'))-40;
+    let y=lerp(yL-260,yL,ease(prog(t,20.3,21.0)));
+    if(t>22.6) y=lerp(yL,yC,ease(prog(t,22.6,23.3)));
+    if(t>24.4) y=lerp(yC,yS,ease(prog(t,24.4,25.1)));
+    scrollTo(y);
+    const g=.5+.5*Math.sin(t*6.28);
+    document.querySelectorAll('.mpb').forEach(b=>b.style.boxShadow=`0 0 0 ${3+g*4}px rgba(22,163,74,${.16+.14*g})`);
+    pop($('co4'),t,21.0,25.6,40,0); pop($('co1'),t,21.5,22.6,-40,0);
+    pop($('co2'),t,23.3,24.4,40,0); pop($('co3'),t,25.1,25.8,-40,0);
+  } else { // WhatsApp
+    setList('results'); setQuery('17 pro max 256',false);
+    setFilters({cat:'Tudo',search:true,gb:true,cor:true,nf:2,count:'3 produtos'});
+    const wa=$('walac'); const yS=topOf($('rsemi'))-40, target=topOf($('rlac'))+90;
+    scrollTo(lerp(yS,target,ease(prog(t,26.0,26.8))));
+    touch(t,27.2,wa);
+    wa.style.filter=t>26.95&&t<27.4?'brightness(.9)':'none';
+    const sl=ease(prog(t,27.4,28.0)); $('chat').style.transform=`translateX(${(1-sl)*100}%)`;
+    const MSG='Olá! Vi o iPhone 17 Pro Max 256GB laranja (novo/lacrado) por R$ 8.450,00. Ainda tem disponível? <span style="color:#9aa0a8">(exemplo)</span>';
+    $('cbox').innerHTML=t<29.5?MSG:''; $('bubtxt').innerHTML=MSG;
+    if(t>29&&t<30.1) touch(t,29.5,$('chat').querySelector('.send'));
+    const bp=eback(prog(t,29.55,30.05)); setT($('bub'),eout(prog(t,29.55,29.8)),0,(1-bp)*30,lerp(.9,1,bp));
+    pop($('co5'),t,28.2,29.3,0,30);
+  }
+  ph.style.opacity=po;
+  ph.style.transform=`perspective(1800px) translateY(${py}px) rotateX(${rx}deg) scale(${ps})`;
+  $('cap').style.opacity=po*eout(prog(t,10.6,11.1))*(1-ease(prog(t,15.0,15.3))*(1-ease(prog(t,19.6,20.0))));
+}
+function S7(t){
+  $('s7').style.opacity=1-ease(prog(t,36.7,37.2));
+  pop($('verif'),t,31.5);
+  animHL($('h7'),t,31.8,.07);
+  [['f1',33.0],['f2',33.5],['f3',34.0]].forEach(([id,a],i)=>{const p=eback(prog(t,a,a+.6));const o=eout(prog(t,a,a+.3));
+    setT($(id),o,(1-p)*-90,(1-p)*30+Math.sin(t*1.6+i*1.5)*6,lerp(.92,1,p),0,(1-o)*10);});
+}
+function S8(t){
+  $('s8').style.opacity=1;
+  animHL($('h8'),t,37.0,.09,42.4);
+  const pulse=t>39.6?1+Math.max(0,Math.sin((t-39.6)*Math.PI*2))*.03:1;
+  pop($('ctaw'),t,39.0,42.4,0,40,.8,pulse);
+  pop($('url'),t,39.5,42.4,0,20,.95);
+  const e=eback(prog(t,42.7,43.4)), o=eout(prog(t,42.7,43.1));
+  setT($('endlogo'),o,0,(1-e)*50,lerp(.86,1,e)*(1+prog(t,43.4,46)*.03),0,(1-o)*12);
+}
+window.render=render; render(0);
+
+</script>
+</body>
+</html>
