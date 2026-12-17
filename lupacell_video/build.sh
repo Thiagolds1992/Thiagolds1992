@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Gera as duas versões narradas do vídeo do Lupa Cell.
-#   ./build.sh <python_com_kokoro> <kokoro.onnx> <voices.bin> <pasta_temporaria> <pasta_saida>
+#   ./build.sh <python_com_piper_e_whisper> <voz.onnx> <pasta_temporaria> <pasta_saida>
 # A narração define o tempo: narration.py cria o mapa de tempo, render.js desenha
 # cada quadro seguindo esse mapa, music.py gera trilha e efeitos no mesmo mapa.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=$1; KMODEL=$2; KVOICES=$3; TMP=$4; OUT=$5; mkdir -p "$TMP"
+PY=$1; VOICE=$2; TMP=$3; OUT=$4; mkdir -p "$TMP"
 
-"$PY" -I narration.py "$KMODEL" "$KVOICES" "$TMP"
+"$PY" -I narration.py "$VOICE" "$TMP"
 for v in full short; do
   python3 -I music.py "$TMP/${v}_warp.json" "$TMP/${v}_music.wav"
   node render.js "$TMP/${v}_warp.json" "$TMP/$v"

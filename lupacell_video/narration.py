@@ -1,23 +1,28 @@
-"""Narração (Kokoro, voz pt-BR "pm_alex") + mapa de tempo que ajusta as cenas à fala.
+"""Narração (Piper, voz brasileira nativa pt_BR "faber") + mapa de tempo que ajusta as cenas à fala.
 
-Uso: python narration.py <kokoro.onnx> <voices.bin> <pasta_saida>
+Uso: python narration.py <voz.onnx> <pasta_saida>
 Gera, para cada versão (full, short):
   <pasta>/<v>_warp.json  grupos de vídeo com âncoras (tempo original -> tempo novo)
   <pasta>/<v>_voice.wav  narração já posicionada (mono)
 
-Para soar como gente falando, cada fala é dividida nos pontos de respiração
-(ponto, interrogação, dois-pontos e vírgulas entre trechos longos), cada trecho é
-gerado com a própria pontuação e os trechos são unidos com pausas de locutor.
+Para soar como gente falando:
+- velocidade e entonação naturais do modelo (sem acelerar nem achatar);
+- cada fala é dividida nos pontos de respiração e os trechos são unidos com pausas
+  de locutor (vírgula ~0,2 s, ponto ~0,4 s);
+- a voz varia a cada geração, então cada trecho é gerado em várias tomadas e o
+  Whisper escolhe a mais nítida (a que é transcrita mais perto do texto).
 """
-import json, re, sys, wave
+import difflib, json, re, sys, unicodedata, wave
 import numpy as np
 
-VOICE = 'pm_alex'
-# grafias escolhidas por teste com transcrição automática: "cê pê ó" (CPO), "O lacrado"
-# (frase começando em "L" a voz atropela) e "Lupa Cell ponto com ponto br" (site)
-SPEED = 1.1
-# pausa depois de cada sinal (s)
-PAUSE = {',': 0.20, ':': 0.28, ';': 0.28, '.': 0.38, '?': 0.40, '!': 0.38}
+LENGTH = 0.95      # 1.0 = velocidade natural do modelo
+NOISE = 0.667      # padrão do modelo (valores menores deixam a fala robótica)
+NOISE_W = 0.8
+TAKES = 10         # tomadas por trecho (para antes se uma sair perfeita)
+PAUSE = {',': 0.20, ':': 0.28, ';': 0.28, '.': 0.40, '?': 0.42, '!': 0.40}
+# como escrever para a voz pronunciar certo (texto da tela -> texto falado)
+SPOKEN = [('Lupa Cell ponto com ponto br', 'lupacéu ponto com ponto bê erre'), ('Lupa Cell', 'Lupa Céu'),
+          ('GB', 'gê bê'), ('o CPO e', 'o cê pê óh, e'), ('seminovo', 'semi-nôvo')]
 
 # (id, tempo âncora na animação original, texto falado)
 CHUNKS = [
@@ -31,7 +36,7 @@ CHUNKS = [
     ('c8', 15.0, 'É só digitar o modelo que você procura,'),
     ('c9', 16.9, 'filtrar por GB e por cor, e pronto: só aparece o que interessa.'),
     ('c10', 20.5, 'O menor preço de cada cor vem na frente. E, logo abaixo, os outros fornecedores.'),
-    ('c11', 22.6, 'O lacrado, o cê pê ó e o seminovo ficam separados.'),
+    ('c11', 22.6, 'O lacrado, o CPO e o seminovo ficam separados.'),
     ('c12', 26.0, 'Achou o melhor preço? Com um toque, você chama o fornecedor no WhatsApp,'),
     ('c13', 28.2, 'e a mensagem já vai pronta. É só enviar.'),
     ('c14', 31.5, 'Só lojista verificado entra.'),
@@ -64,7 +69,25 @@ LEAD = 0.15         # a voz começa um pouco depois do corte
 END_HOLD = 1.2      # logo final na tela depois da última fala
 XF = 0.35           # transição entre grupos (versão curta)
 SCENE_STARTS = {'c5', 'c7', 'c8', 'c10', 'c12', 'c14', 'c16'}
-_k = None
+_voice = None
+_whisper = None
+
+
+def norm(t):
+    t = unicodedata.normalize('NFKD', t.lower()); t = ''.join(c for c in t if not unicodedata.combining(c))
+    t = t.replace('.com.br', ' ponto com ponto br').replace('logista', 'lojista').replace('semi novo', 'seminovo').replace('semi-novo', 'seminovo')
+    t = re.sub(r'lupa[ -]?(cell|cel|ceu)', 'lupacell', t)
+    return re.sub(r'[^a-z0-9 ]', ' ', t).split()
+
+
+def clarity(a, sr, text):
+    global _whisper
+    from faster_whisper import WhisperModel
+    if _whisper is None: _whisper = WhisperModel('small', device='cpu', compute_type='int8')
+    x = np.concatenate([np.zeros(4000, np.float32), a[np.arange(0, len(a), sr / 16000).astype(int)], np.zeros(4000, np.float32)])
+    segs, _ = _whisper.transcribe(x, language='pt', beam_size=5)
+    h = ' '.join(s.text for s in segs)
+    return difflib.SequenceMatcher(None, norm(h), norm(text)).ratio(), h
 
 
 def phrases(text):
@@ -86,23 +109,45 @@ def trim(a, sr, tail=0.10):
     return a
 
 
+def say(p):
+    from piper import SynthesisConfig
+    for x, y in SPOKEN: p = p.replace(x, y)
+    cfg = SynthesisConfig(length_scale=LENGTH, noise_scale=NOISE, noise_w_scale=NOISE_W)
+    a = np.concatenate([c.audio_float_array for c in _voice.synthesize(p, syn_config=cfg)]).astype(np.float32)
+    return trim(a, _voice.config.sample_rate)
+
+
+_cache = {}
+
+
+def best_take(p):
+    if p in _cache: return _cache[p]
+    best = None
+    for k in range(TAKES):
+        a = say(p); sc, h = clarity(a, _voice.config.sample_rate, p)
+        if best is None or sc > best[0]: best = (sc, a, h)
+        if sc >= 0.97: break
+    print(f'      {best[0]:.2f} [{k + 1} tomada(s)] {p!r} -> {best[2].strip()!r}')
+    _cache[p] = best[1]
+    return best[1]
+
+
 def tts(text):
-    """fala completa = trechos unidos com pausas naturais"""
-    out = []; sr = 24000
+    """fala completa = trechos (melhor tomada de cada) unidos com pausas naturais"""
+    sr = _voice.config.sample_rate; out = []
     ph = phrases(text)
     for i, p in enumerate(ph):
-        a, sr = _k.create(p, voice=VOICE, speed=SPEED, lang='pt-br')
-        out.append(trim(np.asarray(a, np.float32), sr))
+        out.append(best_take(p))
         if i + 1 < len(ph): out.append(np.zeros(int(PAUSE.get(p[-1], 0.2) * sr), np.float32))
     return np.concatenate(out), sr
 
 
 def main():
-    global _k
-    from kokoro_onnx import Kokoro
-    model, voices, out = sys.argv[1:4]
-    _k = Kokoro(model, voices)
-    audio = {}; sr = 24000; text_of = {}
+    global _voice
+    from piper import PiperVoice
+    voice, out = sys.argv[1:3]
+    _voice = PiperVoice.load(voice)
+    audio = {}; sr = _voice.config.sample_rate; text_of = {}
     for cid, _, text in CHUNKS:
         audio[cid], sr = tts(text); text_of[cid] = text
         print(f'  {cid}: ' + ' | '.join(phrases(text)))
