@@ -144,30 +144,30 @@ FULL_EVENTS = [('pop', .5), ('pop', 2.6), ('pop', 4.2), ('pop', 5.6),
 FULL_WHOOSH = [7.0, 9.7, 31.1, 37.0]
 FULL_IMPACT = [8.4, 42.7]
 
-# versão curta = trechos da versão longa (mesmos usados no build.sh), com transição de 0,4 s
-SEGS = [(0, 7.0), (9.4, 15.0), (20.3, 31.0), (37.0, 44.9)]
-XF = 0.4
 
-
-def remap(times):
-    out = []; start = 0.0
-    for a, b in SEGS:
-        for t in times:
-            tt = t[1] if isinstance(t, tuple) else t
-            if a <= tt < b:
-                v = start + tt - a
-                out.append((t[0], v) if isinstance(t, tuple) else v)
-        start += (b - a) - XF
-    return out
+def make_warp(W):
+    """tempo da animação original -> tempo do vídeo final (None se o trecho foi cortado)"""
+    def f(t):
+        start = 0.0
+        for g in W['groups']:
+            if g['A'] <= t < g['B']:
+                p = g['pts']
+                for (oa, na), (ob, nb) in zip(p, p[1:]):
+                    if oa <= t <= ob: return start + na + (nb - na) * (t - oa) / ((ob - oa) or 1)
+            start += g['dur'] - W['xf']
+        return None
+    return f
 
 
 if __name__ == '__main__':
-    mode, path = sys.argv[1], sys.argv[2]
-    if mode == 'full':
-        x = build(46.0, 10.0, FULL_EVENTS, FULL_IMPACT, FULL_WHOOSH, 44.2)
-    else:
-        starts = []; s = 0.0
-        for a, b in SEGS: starts.append(s); s += (b - a) - XF
-        x = build(30.0, starts[1], remap(FULL_EVENTS), remap(FULL_IMPACT), [starts[1], starts[2], starts[3]], 28.6)
+    import json
+    W = json.load(open(sys.argv[1])); path = sys.argv[2]
+    f = make_warp(W); total = W['total']
+    ev = [(k, f(t)) for k, t in FULL_EVENTS if f(t) is not None]
+    starts = []; s0 = 0.0
+    for g in W['groups']: starts.append(s0); s0 += g['dur'] - W['xf']
+    wh = [f(t) for t in FULL_WHOOSH if f(t) is not None] + starts[1:]
+    im = [f(t) for t in FULL_IMPACT if f(t) is not None]
+    x = build(total, f(10.0), ev, im, wh, total - 1.6)
     save(path, x)
-    print('ok', path)
+    print('ok', path, round(total, 2))
